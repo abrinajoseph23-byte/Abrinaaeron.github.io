@@ -2,13 +2,12 @@
 <html>
 <head>
   <title>Engr. John Aeron Abrina | Geodetic Engineer</title>
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  
   <!-- Fonts + Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
+  
   <style>
     body {
       background: linear-gradient(135deg, #bfbfbf, #e6e6e6, #a9a9a9);
@@ -41,63 +40,123 @@
       border-radius: 50%;
     }
 
-    /* DRONES */
+    /* ENHANCED DRONES - More natural & professional */
     .drone {
       position: absolute;
-      width: 60px;
-      height: 70px;
-      animation: fly 13s linear infinite;
+      width: 70px;
+      height: 80px;
+      animation: fly 25s linear infinite;
       z-index: 0;
+      opacity: 0.75; /* Subtle presence */
     }
 
     .drone-body {
-      width: 30px;
-      height: 30px;
-      background: #444;
+      width: 32px;
+      height: 32px;
+      background: #333;
       border-radius: 50%;
       position: absolute;
-      top: 15px;
-      left: 15px;
+      top: 18px;
+      left: 19px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
     }
 
     .arm {
       position: absolute;
-      width: 60px;
+      width: 68px;
       height: 4px;
-      background: #999;
-      top: 28px;
-      left: 0;
+      background: #555;
+      top: 32px;
+      left: 1px;
     }
 
-    .arm.vertical { transform: rotate(90deg); }
+    .arm.vertical { 
+      transform: rotate(90deg); 
+    }
 
     .prop {
-      width: 12px;
-      height: 12px;
-      background: white;
+      width: 14px;
+      height: 14px;
+      background: #f0f0f0;
       border-radius: 50%;
       position: absolute;
-      animation: spin 0.5s linear infinite;
+      animation: spin 0.6s linear infinite;
+      box-shadow: 0 0 6px rgba(255,255,255,0.6);
     }
 
-    .p1 { top: 0; left: 0; }
-    .p2 { top: 0; right: 0; }
-    .p3 { bottom: 0; left: 0; }
-    .p4 { bottom: 0; right: 0; }
+    .p1 { top: 2px; left: 2px; }
+    .p2 { top: 2px; right: 2px; }
+    .p3 { bottom: 2px; left: 2px; }
+    .p4 { bottom: 2px; right: 2px; }
 
     @keyframes spin {
       100% { transform: rotate(360deg); }
     }
 
+    /* Main flying animation with gentle sway */
     @keyframes fly {
-      0% { transform: translateY(100vh); opacity: 0; }
-      20% { opacity: 1; }
-      100% { transform: translateY(-120vh) translateX(100px); opacity: 0; }
+      0% {
+        transform: translateY(120vh) translateX(-80px) rotate(-8deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.75;
+      }
+      90% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-150vh) translateX(120px) rotate(8deg);
+        opacity: 0;
+      }
     }
 
-    .drone:nth-child(1) { left: 10%; animation-duration: 10s; }
-    .drone:nth-child(2) { left: 50%; animation-duration: 14s; }
-    .drone:nth-child(3) { left: 80%; animation-duration: 12s; }
+    /* Different drones with unique paths and timings */
+    .drone:nth-child(1) { 
+      left: 8%; 
+      animation-duration: 28s; 
+      animation-delay: 0s;
+      width: 55px; height: 65px; /* smaller */
+    }
+    .drone:nth-child(2) { 
+      left: 35%; 
+      animation-duration: 35s; 
+      animation-delay: -12s;
+    }
+    .drone:nth-child(3) { 
+      left: 65%; 
+      animation-duration: 24s; 
+      animation-delay: -8s;
+      animation-direction: reverse; /* flies opposite direction */
+    }
+    .drone:nth-child(4) { 
+      left: 15%; 
+      animation-duration: 32s; 
+      animation-delay: -18s;
+      width: 62px; height: 72px;
+    }
+    .drone:nth-child(5) { 
+      left: 78%; 
+      animation-duration: 29s; 
+      animation-delay: -5s;
+      animation-direction: reverse;
+    }
+    .drone:nth-child(6) { 
+      left: 50%; 
+      animation-duration: 38s; 
+      animation-delay: -22s;
+      width: 50px; height: 60px; /* smallest */
+    }
+
+    /* Gentle left-right sway for realism */
+    .drone {
+      animation: fly 25s linear infinite, sway 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes sway {
+      from { transform: translateX(-12px) rotate(-4deg); }
+      to   { transform: translateX(12px) rotate(4deg); }
+    }
 
     .container {
       position: relative;
@@ -156,15 +215,16 @@
       margin-top: 10px;
     }
 
-    /* CONTACT */
+    /* CONTACT BUTTON */
     .contact-now {
       margin: 20px auto;
-      padding: 10px;
+      padding: 12px;
       width: 180px;
       background: rgba(255,255,255,0.6);
       border-radius: 10px;
       cursor: pointer;
       transition: 0.3s;
+      font-weight: 600;
     }
 
     .contact-now:hover {
@@ -201,7 +261,6 @@
     }
   </style>
 </head>
-
 <body>
 
   <!-- HEADER -->
@@ -212,35 +271,37 @@
     </div>
   </div>
 
-  <!-- DRONES -->
+  <!-- DRONES (now 6 for richer movement) -->
   <div class="drone">
     <div class="arm"></div><div class="arm vertical"></div>
     <div class="drone-body"></div>
     <div class="prop p1"></div><div class="prop p2"></div>
     <div class="prop p3"></div><div class="prop p4"></div>
   </div>
-
   <div class="drone">
     <div class="arm"></div><div class="arm vertical"></div>
     <div class="drone-body"></div>
     <div class="prop p1"></div><div class="prop p2"></div>
     <div class="prop p3"></div><div class="prop p4"></div>
   </div>
-
   <div class="drone">
     <div class="arm"></div><div class="arm vertical"></div>
     <div class="drone-body"></div>
     <div class="prop p1"></div><div class="prop p2"></div>
     <div class="prop p3"></div><div class="prop p4"></div>
   </div>
-
   <div class="drone">
     <div class="arm"></div><div class="arm vertical"></div>
     <div class="drone-body"></div>
     <div class="prop p1"></div><div class="prop p2"></div>
     <div class="prop p3"></div><div class="prop p4"></div>
   </div>
-
+  <div class="drone">
+    <div class="arm"></div><div class="arm vertical"></div>
+    <div class="drone-body"></div>
+    <div class="prop p1"></div><div class="prop p2"></div>
+    <div class="prop p3"></div><div class="prop p4"></div>
+  </div>
   <div class="drone">
     <div class="arm"></div><div class="arm vertical"></div>
     <div class="drone-body"></div>
@@ -249,7 +310,6 @@
   </div>
 
   <div class="container">
-
     <img src="https://i.imgur.com/g9ibNof.png" class="profile">
 
     <div class="name">Engr. John Aeron Abrina</div>
@@ -291,20 +351,21 @@
       </div>
     </div>
 
-    <!-- CONTACT -->
-    <div class="contact-now">Contact Us Now</div>
+    <!-- CONTACT BUTTON -->
+    <div class="contact-now" onclick="window.location.href='mailto:abrinaaeron@gmail.com'">
+      Contact Us Now
+    </div>
 
     <!-- LINKS -->
-    <a class="link" href="https://www.facebook.com/share/18PWJtcfdu/" target="_blank">
+    <a class="link" href="https://www.facebook.com/share/18PWJtcfdu/" target="_blank" rel="noopener">
       <i class="fab fa-facebook"></i> Facebook
     </a>
 
-    <a class="link" href="mailto:abrinaaerongmail.com">
-      <i class="fas fa-envelope"></i> Email
+    <a class="link" href="mailto:abrinaaeron@gmail.com">
+      <i class="fas fa-envelope"></i> abrinaaeron@gmail.com
     </a>
 
     <div class="footer">© 2026 Engr. John Aeron Abrina</div>
-
   </div>
 
   <script>
@@ -312,6 +373,5 @@
       el.classList.toggle("active");
     }
   </script>
-
 </body>
 </html>
